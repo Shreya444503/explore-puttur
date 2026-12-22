@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Puttur — Dakshina Kannada Local Discovery & Tourism Guide</title>
+  <meta name="description" content="Discover Puttur, Dakshina Kannada, Karnataka: ancient temples, Beeramale Hill, Balavana, local food, stays, GL One Mall, Bharath Cinemas, KSRTC & railway transit, and essential services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Explore Puttur Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 24L12 12L18 19L23 14L28 24H4Z" />
+            <circle cx="22" cy="8" r="3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Explore Puttur</strong>
+          <small>Dakshina Kannada • 574201</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary sections">
+        <a href="#highlights">Highlights</a>
+        <a href="#temples">Temples</a>
+        <a href="#nature">Nature</a>
+        <a href="#food">Food</a>
+        <a href="#stays">Stays</a>
+        <a href="#shopping-entertainment">Mall &amp; Cinema</a>
+        <a href="#transport">Transport</a>
+        <a href="#essentials">Essentials</a>
+        <a href="#explore-all" class="nav-pill">Explore All</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Compact / Medium-Height Hero -->
+  <section class="hero" aria-label="Explore Puttur overview">
+    <div class="hero-bg">
+      <img src="images/mahalingeshwara-temple.jpg" alt="Mahatobhara Sri Mahalingeshwara Temple in Puttur, Karnataka" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span class="dot"></span>
+          Puttur • Dakshina Kannada • Western Ghats Foothills
+        </div>
+        <h1>EXPLORE PUTTUR</h1>
+        <p class="hero-subtitle">
+          Your visual local discovery guide to Puttur — from 12th-century shrines and hilltop sunsets to Bolwar tiffins, coastal seafood, stays, GL One Mall, and KSRTC transit.
+        </p>
+        <div class="hero-quick-stats" id="heroStats">
+          <!-- Populated dynamically with exact verified dataset counts -->
+        </div>
+      </div>
+
+      <div class="hero-photo-strip" aria-label="Real Puttur landmark snapshots">
+        <button type="button" class="strip-thumb" data-open-id="mahalingeshwara-temple">
+          <img src="images/mahalingeshwara-temple.jpg" alt="Mahalingeshwara Temple Puttur" />
+          <span>Mahalingeshwara</span>
+        </button>
+        <button type="button" class="strip-thumb" data-open-id="kabaka-puttur-station">
+          <img src="images/kabaka-puttur-station.jpg" alt="Kabaka Puttur Railway Station" />
+          <span>Kabaka Puttur</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prominent Search Dock Immediately Underneath Hero -->
+  <section class="search-dock-section" id="search-section" aria-label="Search Puttur">
+    <div class="container">
+      <div class="search-dock">
+        <div class="search-dock-header">
+          <div>
+            <h2>SEARCH PUTTUR</h2>
+            <p>Instant search across temples, hills, food, cafes, hotels, malls, cinema, hospitals &amp; transit</p>
+          </div>
+          <div class="search-examples" aria-label="Quick search examples">
+            <span>Try:</span>
+            <button type="button" class="example-chip" data-query="Mahalingeshwara">Mahalingeshwara</button>
+            <button type="button" class="example-chip" data-query="Domino">Domino's</button>
+            <button type="button" class="example-chip" data-query="GL">GL One Mall</button>
+            <button type="button" class="example-chip" data-query="Beeramale">Beeramale Hill</button>
+            <button type="button" class="example-chip" data-query="Biryani">Biryani</button>
+          </div>
+        </div>
+
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="globalSearchInput"
+            placeholder="Search places, food, temples, stays, hospitals... (e.g. MA, DOM, GL)"
+            autocomplete="off"
+            aria-label="Search Puttur listings"
+            aria-controls="autocompleteList"
+            aria-expanded="false"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" hidden aria-label="Clear search">✕</button>
+          <button type="button" id="searchSubmitBtn" class="search-submit-btn">Search</button>
+
+          <!-- Live Autocomplete Dropdown -->
+          <div class="autocomplete-dropdown" id="autocompleteList" role="listbox" hidden></div>
+        </div>
+
+        <!-- Instant Search Results Panel (shown when searching) -->
+        <div class="live-search-results" id="liveSearchResults" hidden>
+          <div class="results-bar">
+            <h3 id="liveSearchTitle">Search Results</h3>
+            <button type="button" id="resetLiveSearchBtn" class="btn-link">Clear &amp; show all sections</button>
+          </div>
+          <div class="cards-grid" id="liveSearchGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Sections -->
+  <main>
+    <!-- Featured Highlights (Horizontal Scroll) -->
+    <section class="section section-cream" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Curated Highlights</span>
+            <h2>Must-Visit Puttur Experiences</h2>
+            <p>Real landmarks, coastal flavors, stays, and town hubs — swipe or scroll horizontally.</p>
+          </div>
+          <div class="scroll-controls">
+            <button type="button" class="scroll-btn" data-scroll-target="highlightsRow" data-dir="-1" aria-label="Scroll highlights left">←</button>
+            <button type="button" class="scroll-btn" data-scroll-target="highlightsRow" data-dir="1" aria-label="Scroll highlights right">→</button>
+          </div>
+        </div>
+        <div class="horizontal-row" id="highlightsRow"></div>
+      </div>
+    </section>
+
+    <!-- Temples & Spiritual -->
+    <section class="section section-sand" id="temples">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Sacred Puttur</span>
+            <h2>Temples, Daivasthanas &amp; Worship</h2>
+            <p>Ancient 12th-century shrines, hilltop sanctuaries, Tulunadu daivasthanas, churches, and masjids.</p>
+          </div>
+          <a href="#explore-all" class="btn-outline filter-jump" data-jump-cat="Temples">View all Temples →</a>
+        </div>
+        <div class="horizontal-row" id="templesRow"></div>
+      </div>
+    </section>
+
+    <!-- Nature, Hills, Waterfalls & Parks -->
+    <section class="section section-forest" id="nature">
+      <div class="container">
+        <div class="section-head light">
+          <div>
+            <span class="eyebrow">Western Ghats Foothills</span>
+            <h2>Hills &amp; Parks</h2>
+            <p>Sunrise viewpoints at Beeramale and green town parks.</p>
+          </div>
+          <a href="#explore-all" class="btn-outline-light filter-jump" data-jump-cat="Nature">View all Nature →</a>
+        </div>
+        <div class="horizontal-row" id="natureRow"></div>
+      </div>
+    </section>
+
+    <!-- Heritage & Culture -->
+    <section class="section section-cream" id="heritage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Tulunadu Roots</span>
+            <h2>Heritage, Literature &amp; Culture</h2>
+            <p>Dr. Shivarama Karantha Balavana, Kambala tracks, historic colleges, and Mangalore-tiled architecture.</p>
+          </div>
+        </div>
+        <div class="horizontal-row" id="heritageRow"></div>
+      </div>
+    </section>
+
+    <!-- HUGE Food & Dining Section -->
+    <section class="section section-warm" id="food">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Taste of Puttur</span>
+            <h2>Food, Restaurants, Cafes &amp; Local Hotels</h2>
+            <p>From iconic Bolwar morning tiffins and coastal fish fry to contemporary cafes, bakeries, pizzas, and sweets.</p>
+          </div>
+        </div>
+
+        <div class="chips-bar" id="foodFilterChips" role="tablist" aria-label="Filter food spots">
+          <button type="button" class="chip active" data-food-filter="All">All Food</button>
+          <button type="button" class="chip" data-food-filter="Vegetarian">Vegetarian</button>
+          <button type="button" class="chip" data-food-filter="Non-Vegetarian">Non-Vegetarian</button>
+          <button type="button" class="chip" data-food-filter="Both">Both (Veg &amp; Non-Veg)</button>
+          <button type="button" class="chip" data-food-filter="Cafe">Cafe</button>
+          <button type="button" class="chip" data-food-filter="Bakery">Bakery</button>
+          <button type="button" class="chip" data-food-filter="Fast Food">Fast Food</button>
+          <button type="button" class="chip" data-food-filter="South Indian">South Indian</button>
+          <button type="button" class="chip" data-food-filter="Biryani">Biryani</button>
+          <button type="button" class="chip" data-food-filter="Pizza">Pizza</button>
+          <button type="button" class="chip" data-food-filter="Sweets">Sweets</button>
+          <button type="button" class="chip" data-food-filter="Family Restaurant">Family Restaurant</button>
+          <button type="button" class="chip" data-food-filter="Local Hotel">Local Hotel</button>
+        </div>
+
+        <div class="cards-grid" id="foodGrid"></div>
+      </div>
+    </section>
+
+    <!-- Stays & Accommodation -->
+    <section class="section section-cream" id="stays">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Where to Stay</span>
+            <h2>Hotels, Lodges &amp; Homestays</h2>
+            <p>Verified stays across Bolwar, Main Road, Darbe, Nehru Nagar, and near Puttur KSRTC Bus Stand.</p>
+          </div>
+          <a href="#explore-all" class="btn-outline filter-jump" data-jump-cat="Stays">All Stays →</a>
+        </div>
+        <div class="cards-grid" id="staysGrid"></div>
+      </div>
+    </section>
+
+    <!-- Shopping & Movies / Entertainment -->
+    <section class="section section-sand" id="shopping-entertainment">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Retail &amp; Leisure</span>
+            <h2>Shopping, Malls, Cinema &amp; Gaming</h2>
+            <p>GL One Mall, Bharath Cinemas, Fun Galaxy, CAMPCO chocolate outlet, and Puttur's bustling commercial streets.</p>
+          </div>
+        </div>
+
+        <!-- Prominent GL One Mall & Bharath Cinemas Spotlight -->
+        <div class="spotlight-banner" id="mallCinemaSpotlight"></div>
+
+        <div class="cards-grid" id="shoppingEntertainmentGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dedicated Transport Hub -->
+    <section class="section section-deep" id="transport">
+      <div class="container">
+        <div class="section-head light">
+          <div>
+            <span class="eyebrow">Getting Around</span>
+            <h2>PUTTUR KSRTC BUS STAND &amp; Rail Transit</h2>
+            <p>Major coastal &amp; ghat corridors, published bus frequencies, Kabaka Puttur Railway Station (KBPR), and local transit.</p>
+          </div>
+        </div>
+
+        <div class="transport-disclaimer" id="transportDisclaimer"></div>
+
+        <div class="transport-grid" id="transportDetailsGrid"></div>
+
+        <div class="cards-grid compact-top" id="transportCardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Essentials -->
+    <section class="section section-cream" id="essentials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Practical Visitor Guide</span>
+            <h2>Hospitals, Pharmacies, Fuel &amp; ATMs</h2>
+            <p>24/7 hospitals, medical shops, fuel stations, banking ATMs, and transit hubs across Puttur.</p>
+          </div>
+        </div>
+        <div class="cards-grid" id="essentialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Explore All Directory -->
+    <section class="section section-explore" id="explore-all">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Complete Puttur Directory</span>
+            <h2>Explore All Places in Puttur</h2>
+            <p>Combine category filters with the search bar above — cards update instantaneously.</p>
+          </div>
+          <div class="directory-count" id="directoryCount"></div>
+        </div>
+
+        <div class="chips-bar" id="exploreFilterChips" role="tablist" aria-label="Filter all places">
+          <button type="button" class="chip active" data-explore-cat="All">All</button>
+          <button type="button" class="chip" data-explore-cat="Temples">Temples</button>
+          <button type="button" class="chip" data-explore-cat="Places">Places</button>
+          <button type="button" class="chip" data-explore-cat="Nature">Nature</button>
+          <button type="button" class="chip" data-explore-cat="Food">Food</button>
+          <button type="button" class="chip" data-explore-cat="Cafe">Cafe</button>
+          <button type="button" class="chip" data-explore-cat="Restaurants">Restaurants</button>
+          <button type="button" class="chip" data-explore-cat="Hotels">Hotels</button>
+          <button type="button" class="chip" data-explore-cat="Stays">Stays</button>
+          <button type="button" class="chip" data-explore-cat="Shopping">Shopping</button>
+          <button type="button" class="chip" data-explore-cat="Entertainment">Entertainment</button>
+          <button type="button" class="chip" data-explore-cat="Essentials">Essentials</button>
+          <button type="button" class="chip" data-explore-cat="Transport">Transport</button>
+        </div>
+
+        <div class="cards-grid" id="exploreAllGrid"></div>
+        <div class="empty-state" id="exploreEmptyState" hidden>
+          <h3>No matching Puttur places found</h3>
+          <p>Try clearing your search term or switching back to "All".</p>
+          <button type="button" class="btn-primary" id="resetExploreBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>Explore Puttur</h3>
+        <p>Local discovery guide for Puttur, Dakshina Kannada, Karnataka (574201 / 574202 / 574203).</p>
+        <p class="footer-note">
+          Photographs of Mahalingeshwara Temple, Kabaka Puttur Station, CAMPCO, St. Philomena College, Vivekananda College, and Kambala are sourced from Wikimedia Commons under CC BY-SA 4.0. Custom photos can be swapped anytime by replacing the matching file in <code>images/</code>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Sections</h4>
+        <a href="#temples">Temples</a>
+        <a href="#nature">Nature &amp; Parks</a>
+        <a href="#food">Food &amp; Cafes</a>
+        <a href="#stays">Hotels &amp; Stays</a>
+        <a href="#shopping-entertainment">GL One Mall &amp; Cinema</a>
+        <a href="#transport">KSRTC &amp; Rail</a>
+        <a href="#essentials">Hospitals &amp; Essentials</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Place Detail Modal -->
+  <div class="modal-backdrop" id="detailModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close place details">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" hidden role="dialog" aria-modal="true" aria-label="Enlarged photograph">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close enlarged photo">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
